@@ -1,0 +1,48 @@
+// Sample set — expand per company as needed.
+module.exports = [
+  {
+    type: "Company-Specific",
+    company: "Amazon",
+    topic: "Leadership Principles",
+    question: "Tell me about a time you disagreed with your manager. (Amazon LP: Have Backbone)",
+    sampleAnswer: "Use STAR; show respectful pushback backed by data, and the resolution.",
+    difficulty: "Medium",
+    tags: ["amazon", "leadership-principles"],
+  },
+  {
+    type: "Company-Specific",
+    company: "Google",
+    topic: "Problem Solving",
+    question: "How would you estimate the number of piano tuners in a city?",
+    sampleAnswer: "Structured estimation (Fermi problem) — show reasoning process, not just a guess.",
+    difficulty: "Hard",
+    tags: ["google", "estimation"],
+  },
+  {
+    type: "Company-Specific",
+    company: "TCS",
+    topic: "HR Round",
+    question: "Are you comfortable working in rotational shifts?",
+    sampleAnswer: "Be honest; if yes, express flexibility clearly.",
+    difficulty: "Easy",
+    tags: ["tcs", "hr"],
+  },
+  {
+    type: "Company-Specific",
+    company: "Infosys",
+    topic: "Technical",
+    question: "Explain your final year project in detail.",
+    sampleAnswer: "Structure: problem statement, your role, tech stack, challenges, outcome.",
+    difficulty: "Medium",
+    tags: ["infosys", "project"],
+  },
+  {
+    type: "Company-Specific",
+    company: "Microsoft",
+    topic: "System Design",
+    question: "Design a scalable notification system.",
+    sampleAnswer: "Discuss queueing (e.g. pub/sub), delivery guarantees, retry logic, and rate limiting.",
+    difficulty: "Hard",
+    tags: ["microsoft", "system-design"],
+  },
+];
