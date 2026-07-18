@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5001/api";
 
 // No default Content-Type here on purpose: axios sets application/json
 // automatically for plain object bodies, and the correct multipart
