@@ -14,7 +14,16 @@ export function Field({ label, htmlFor, error, children, hint }) {
 }
 
 export default function Input({ className = "", ...props }) {
-  return <input className={`input ${className}`} {...props} />;
+  return (
+    <input
+      {...props}
+      className={`input ${className}`}
+      style={{
+        color:"#ffffff",
+        backgroundColor: "#111827",
+      }}
+    />
+  );
 }
 
 export function Select({ className = "", children, ...props }) {

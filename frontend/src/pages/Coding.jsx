@@ -7,7 +7,7 @@ import Alert from "../components/ui/Alert";
 import EmptyState from "../components/ui/EmptyState";
 import Badge from "../components/ui/Badge";
 import Button from "../components/ui/Button";
-import { Select } from "../components/ui/Input";
+import Input,{ Select} from "../components/ui/Input";
 import QuestionListItem from "../components/coding/QuestionListItem";
 import CodeEditorPanel from "../components/coding/CodeEditorPanel";
 import { useApi } from "../hooks/useApi";
@@ -17,6 +17,7 @@ const DIFFICULTIES = ["", "Easy", "Medium", "Hard"];
 
 export default function Coding() {
   const [difficulty, setDifficulty] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [selected, setSelected] = useState(null);
   const [code, setCode] = useState("");
   const [language, setLanguage] = useState("JavaScript");
@@ -25,11 +26,24 @@ export default function Coding() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showProgress, setShowProgress] = useState(false);
 
+  const [currentPage, setCurrentPage] = useState(1);
+  const questionsPerPage = 10;
+
   const questionsFetcher = useCallback(
     () => codingService.getCodingQuestions(difficulty ? { difficulty } : {}),
     [difficulty]
   );
   const { data: questions, error, isLoading } = useApi(questionsFetcher, [difficulty]);
+  const indexOfLastQuestion = currentPage * questionsPerPage;
+  const indexOfFirstQuestion = indexOfLastQuestion - questionsPerPage;
+  const filteredQuestions =
+    questions?.filter((q) =>
+      q.title.toLowerCase().includes(searchTerm.toLowerCase())
+  ) || [];
+ const currentQuestions = filteredQuestions.slice(
+  indexOfFirstQuestion,
+  indexOfLastQuestion
+);
 
   const [progress, setProgress] = useState(null);
   const [progressLoading, setProgressLoading] = useState(false);
@@ -217,6 +231,12 @@ export default function Coding() {
   return (
     <AppShell title="Coding Practice">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <input
+              placeholder="Search questions..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="input"
+        />
         <Select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className="w-auto">
           {DIFFICULTIES.map((d) => (
             <option key={d} value={d}>
@@ -242,11 +262,35 @@ export default function Coding() {
       )}
 
       {questions?.length > 0 && (
+        <>
         <div className="space-y-3">
-          {questions.map((q) => (
-            <QuestionListItem key={q._id} question={q} onClick={() => handleSelect(q)} />
-          ))}
+         {currentQuestions.map((q) => (
+            <QuestionListItem
+               key={q._id} question={q}onClick={() => handleSelect(q)}/>
+            ))} 
         </div>
+        <div className="flex justify-center items-center gap-4 mt-6">
+  <Button
+    variant="secondary"
+    disabled={currentPage === 1}
+    onClick={() => setCurrentPage(currentPage - 1)}
+  >
+    Previous
+  </Button>
+
+  <span className="text-sm text-white">
+    Page {currentPage}
+  </span>
+
+  <Button
+    variant="secondary"
+    disabled={indexOfLastQuestion >= questions.length}
+    onClick={() => setCurrentPage(currentPage + 1)}
+  >
+    Next
+  </Button>
+</div>
+</>
       )}
     </AppShell>
   );
